@@ -253,14 +253,25 @@ bugsnap-mcp/
 
 ---
 
-## Commercial Support & Custom B2B MCP Engineering
+## BugSnap MCP Pro (`v1.2.0` — Live Polar.sh USD Checkouts) & Custom B2B MCP Engineering
 
 BugSnap MCP (`extension/`, `core/`, `mcp-server/`) is **MIT-licensed and free forever ($0)** for solo developers and teams.
 
-For early access to hosted **Team Cloud / Agency** deployments or fixed-price **Custom B2B MCP & Browser Security Engineering** (`$5.5k–$15k` milestone SOWs), contact **VeriStack Studio** directly:
+For teams and solo engineers wanting instant commercial add-ons, **BugSnap MCP Pro** is available via **Polar.sh (Merchant of Record)** with instant License Key activation and private digital delivery of `bugsnap-mcp-pro-v1.0.0.zip` (**87,636 bytes**, SHA-256 `a9984e8b8256f6c390a5a6036307086390d772d6d52e0f56def4d7b113b4844f`) + `.sha256` checksum — kept 100% separate from this public MIT repository (`0` `pro-pack/` directories and `0` commercial Pro `.zip` archives in public Git):
 
-- **Studio Contact & Scope Estimator:** [https://ngrey9.github.io/veristack-studio/#contact](https://ngrey9.github.io/veristack-studio/#contact)
-- **Maintainer Email:** [nguyennhanqng123@gmail.com](mailto:nguyennhanqng123@gmail.com)
+| Tier | Price (USD) | License Key & Activations | Polar.sh Live Checkout |
+| :--- | :---: | :--- | :--- |
+| **BugSnap MCP Pro — Indie** | **`$29` One-Time** | `BUGSNAP-...` (`3` activations) + `bugsnap-mcp-pro-v1.0.0.zip` (`87,636 B`) & `.sha256` | [Buy Indie Pro ($29)](https://buy.polar.sh/polar_cl_R7ydcgNGEYVaz7Nscma25HeWdJer3rkWaJkJS46xwpr) |
+| **BugSnap MCP Pro — Team** | **`$99` One-Time** | `BUGSNAP-TEAM-...` (`15` activations) + `bugsnap-mcp-pro-v1.0.0.zip` (`87,636 B`) & `.sha256` | [Buy Team Pro ($99)](https://buy.polar.sh/polar_cl_G49aQu90RoCFnpbTjUOqicAmTomKp1UQoyTC33DkfoQ) |
+
+- **Pro Bundle Verification (`bugsnap-mcp-pro-v1.0.0.zip`, `87,636 B`):**
+  ```text
+  a9984e8b8256f6c390a5a6036307086390d772d6d52e0f56def4d7b113b4844f  bugsnap-mcp-pro-v1.0.0.zip
+  ```
+- **Merchant of Record & Refund Policy:** Checkout, global VAT/GST/Sales Tax compliance, and receipts are handled by **Polar.sh**, covered by our [14-Day Refund Policy](https://ngrey9.github.io/bugsnap-mcp/refund.html).
+- **Custom B2B MCP & Browser Security Engineering (`$5.5k–$15k` fixed-price milestones):**
+  - **Studio Contact & Scope Estimator:** [https://ngrey9.github.io/veristack-studio/#contact](https://ngrey9.github.io/veristack-studio/#contact)
+  - **Maintainer Email:** [nguyennhanqng123@gmail.com](mailto:nguyennhanqng123@gmail.com)
 
 ---
 

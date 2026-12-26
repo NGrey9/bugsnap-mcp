@@ -5,6 +5,24 @@ All notable changes to **BugSnap MCP** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-26
+
+### Added
+- **BugSnap MCP Pro — Live Polar.sh USD Checkouts (`$29` Indie & `$99` Team):**
+  - Wired verified live Polar.sh Merchant of Record checkout links into `docs/index.html` and `README.md` with `target="_blank" rel="noopener noreferrer"`:
+    - **Indie Pro (`$29` one-time):** `BUGSNAP-...` License Key (3 activations) + `bugsnap-mcp-pro-v1.0.0.zip` (`87,636` bytes, SHA-256 `a9984e8b8256f6c390a5a6036307086390d772d6d52e0f56def4d7b113b4844f`) & `.sha256`.
+    - **Team Pro (`$99` one-time):** `BUGSNAP-TEAM-...` License Key (15 activations) + same verified Pro bundle & `.sha256`.
+  - Commercial Pro Pack (`bugsnap-mcp-pro-v1.0.0.zip`) is delivered privately via Polar.sh and kept 100% separate from the public MIT repository (`0` `pro-pack/` directories, `0` commercial Pro `.zip` archives in Git).
+- **Legal & Verification Hardening:**
+  - Updated `docs/terms.html`, `docs/refund.html`, and `docs/privacy.html` for Polar.sh Merchant of Record licensing and 14-day full refund guarantee while maintaining MIT Free Core (`$0` forever) and Strict CSP (`connect-src 'none'`, `0` CDNs, `0` `innerHTML`).
+  - Upgraded `test/repo-hygiene.test.mjs` with exact Polar.sh URL allowlist & Pro bundle separation checks, and added `test/playwright-subpath-audit.py` verifying `/bugsnap-mcp/` (`polarLinksVerified: 2`, `0px` desktop/mobile overflow, active XSS probe `undefined`).
+
+## [1.1.0] - 2026-12-26
+
+### Added
+- **Live PII-Redacted Bug Bundle & MCP JSON-RPC Inspector (`docs/`):**
+  - 100% client-side offline playground (`docs/index.html`, `docs/app.js`, `docs/styles.css`) under Strict CSP (`connect-src 'none'`) with 3 realistic production presets (`checkout-500`, `react-graphql`, `clean-bundle`), Side-by-Side Raw vs. Redacted Diff viewer, live MCP JSON-RPC 2.0 preview, and zero-leak JSON bundle export.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

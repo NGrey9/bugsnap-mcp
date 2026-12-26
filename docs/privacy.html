@@ -18,7 +18,7 @@
         <span class="brand-mark" aria-hidden="true">BS</span>
         <span>
           BugSnap MCP
-          <span class="brand-sub">v1.1.0 · MIT Open Source</span>
+          <span class="brand-sub">v1.2.0 · MIT + Polar.sh Pro</span>
         </span>
       </a>
       <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
@@ -79,10 +79,11 @@
         When you use the local Node.js Collector (<code>mcp-server/collector.mjs</code>), a second re-redaction and <code>verifyZeroLeak()</code> check runs before SQLite persistence, and a third output verification gate runs before any response is written to MCP <code>stdout</code>.
       </p>
 
-      <h2>4. Optional Self-Hosted or Commercial Collector Endpoints</h2>
+      <h2>4. Optional Self-Hosted Collectors &amp; Polar.sh Pro Billing</h2>
       <ul>
         <li><strong>Local Loopback Collector (Default):</strong> Listens strictly on <code>127.0.0.1</code> with constant-time Bearer authentication and strict CORS allowlisting. All data stays on your own machine under <code>~/.bugsnap-mcp/bugsnaps.sqlite</code>.</li>
         <li><strong>Custom HTTPS Collector:</strong> If you manually configure a remote HTTPS collector URL (cleartext remote <code>http://</code> is blocked by the extension), redacted snapshots are sent exclusively to the HTTPS endpoint you chose under your own organization&rsquo;s security and retention policies.</li>
+        <li><strong>Polar.sh Merchant of Record Checkout (BugSnap MCP Pro):</strong> Commercial Pro purchases ($29 Indie / $99 Team), payment card processing, and VAT/GST invoicing are handled solely by <strong>Polar Software Inc. (Polar.sh)</strong>. VeriStack Studio never accesses payment card numbers and receives only minimal order/license metadata needed for support and 14-day refunds.</li>
       </ul>
 
       <h2>5. Chrome Web Store User Data Policy &amp; Limited Use</h2>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
-  <title>BugSnap MCP v1.1.0 — Live PII-Redacted Bug Bundle &amp; MCP JSON-RPC Inspector</title>
-  <meta name="description" content="Zero-install client-side PII-Redacted Bug Bundle &amp; MCP JSON-RPC 2.0 Inspector (v1.1.0), plus open-source MIT Chrome Extension MV3 and zero-dependency Node.js stdio MCP Server for Claude Code, Cursor, VS Code, and Windsurf." />
+  <title>BugSnap MCP v1.2.0 — Live PII-Redacted Bug Bundle &amp; MCP JSON-RPC Inspector</title>
+  <meta name="description" content="Zero-install client-side PII-Redacted Bug Bundle &amp; MCP JSON-RPC 2.0 Inspector (v1.2.0), MIT Chrome Extension MV3 + Node.js stdio MCP Server, and BugSnap MCP Pro Pack ($29 Indie / $99 Team via Polar.sh)." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -18,7 +18,7 @@
         <span class="brand-mark" aria-hidden="true">BS</span>
         <span>
           BugSnap MCP
-          <span class="brand-sub">v1.1.0 · Zero-Leak MV3 + stdio MCP</span>
+          <span class="brand-sub">v1.2.0 · Zero-Leak MV3 + stdio MCP</span>
         </span>
       </a>
       <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
@@ -29,7 +29,7 @@
         <li><a href="#zero-leak">Zero-Leak</a></li>
         <li><a href="#mcp">MCP Setup</a></li>
         <li><a href="#tools">Tools</a></li>
-        <li><a href="#pricing">Pricing &amp; B2B</a></li>
+        <li><a href="#pricing">Pro &amp; Pricing</a></li>
         <li><a href="./privacy.html">Privacy</a></li>
         <li><a class="btn btn-primary btn-sm" href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Download v1.0.0</a></li>
       </ul>
@@ -42,7 +42,7 @@
         <div>
           <div class="pill">
             <span class="status-dot" aria-hidden="true"></span>
-            v1.1.0 Live Playground &middot; Strict CSP &middot; Chrome MV3 + Real stdio MCP &middot; 0 Runtime Deps
+            v1.2.0 Live Playground &middot; Strict CSP &middot; Chrome MV3 + Real stdio MCP &middot; Polar.sh Pro Live
           </div>
           <h1>Live PII-Redacted Bug Bundle &amp; MCP JSON-RPC Inspector</h1>
           <p class="lead">
@@ -53,7 +53,8 @@
           </p>
           <div class="hero-cta">
             <a href="#inspector" class="btn btn-primary">Launch Live Redactor &amp; MCP Inspector</a>
-            <a href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" class="btn btn-indigo" target="_blank" rel="noopener noreferrer">Download Release v1.0.0 ZIP (MIT)</a>
+            <a href="#pricing" class="btn btn-indigo">BugSnap MCP Pro ($29 / $99)</a>
+            <a href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Download Release v1.0.0 ZIP (MIT)</a>
             <a href="https://ngrey9.github.io/veristack-studio/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
           </div>
           <div class="trust-row">
@@ -384,21 +385,25 @@ node mcp-server/cli.mjs config</pre>
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Open-Source Core &amp; Commercial B2B Options</h2>
+          <span class="pill pill-indigo">v1.2.0 Commercial Release &middot; Polar.sh Merchant of Record &middot; 14-Day Refund</span>
+          <h2 class="section-title">MIT Open-Source Core &amp; BugSnap MCP Pro Pack</h2>
           <p class="section-sub">
-            The complete Chrome MV3 Extension, Local Loopback Collector, Zero-Leak Redactor, and stdio MCP Server are <strong>MIT-licensed and free forever ($0)</strong>.
-            For hosted team workspaces or custom enterprise MCP engineering, contact VeriStack Studio directly — no fabricated checkout links or hidden seat taxes.
+            The complete Chrome MV3 Extension, Local Loopback Collector, 3-Layer Zero-Leak Redactor, and stdio MCP Server are
+            <strong>MIT-licensed and free forever ($0)</strong>. Upgrade to <strong>BugSnap MCP Pro</strong> via
+            <strong>Polar.sh</strong> for instant License Key delivery + the standalone commercial
+            <code>bugsnap-mcp-pro-v1.0.0.zip</code> archive (<code>87,636 B</code> &amp; <code>.sha256</code>), kept 100% separate
+            from this public MIT repository (<code>0</code> <code>pro-pack/</code> directories, <code>0</code> commercial Pro <code>.zip</code> files in Git).
           </p>
         </div>
         <div class="grid-3">
-          <div class="card price-card featured">
+          <div class="card price-card">
             <div>
-              <div class="pill pill-tight">MIT Open Source &middot; Available Now</div>
-              <h3>Free Local</h3>
+              <div class="pill pill-tight">MIT Open Source &middot; Free Forever</div>
+              <h3>Free Local Core</h3>
               <div class="price tabular">$0 <span>/ forever</span></div>
               <p>Full Chrome MV3 Extension + Real stdio MCP Server for local engineering and AI coding workflows.</p>
               <ul class="feature-list">
-                <li>Chrome MV3 Extension (unpacked or pre-built v1.0.0 ZIP, zero login)</li>
+                <li>Chrome MV3 Extension (unpacked or pre-built v1.0.0 CWS ZIP, zero login)</li>
                 <li>Zero-dependency Node.js stdio MCP Server + 127.0.0.1 Collector</li>
                 <li>3-layer deterministic Zero-Leak secret &amp; PII redaction</li>
                 <li>1-click AI Fix Prompt, HAR 1.2, GitHub Issue &amp; Linear export</li>
@@ -406,45 +411,59 @@ node mcp-server/cli.mjs config</pre>
               </ul>
             </div>
             <div class="cta-stack">
-              <a href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Download v1.0.0 ZIP on GitHub</a>
+              <a href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Download v1.0.0 ZIP on GitHub</a>
               <a href="https://github.com/NGrey9/bugsnap-mcp" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Browse MIT Source Code</a>
             </div>
           </div>
 
-          <div class="card price-card">
+          <div class="card price-card featured">
             <div>
-              <h3>Team Cloud &amp; Agency</h3>
-              <div class="price tabular">$19 <span>/ mo flat (planned)</span></div>
-              <p>Unlimited team seats for shared HTTPS collector ingest, team MCP access, and 2-way GitHub/Linear sync. Self-serve checkout is not yet live; early-access onboarding is handled via VeriStack Studio.</p>
+              <div class="pill pill-tight">Polar.sh Live &middot; Instant License Key + Pro ZIP</div>
+              <h3>BugSnap MCP Pro — Indie</h3>
+              <div class="price tabular">$29 <span>/ one-time USD</span></div>
+              <p>For solo engineers &amp; indie founders shipping faster AI-assisted debugging with verified enterprise redaction policies.</p>
               <ul class="feature-list">
-                <li>Everything in Free Local MIT</li>
-                <li>Dedicated HTTPS Team Collector &amp; shared MCP endpoint</li>
-                <li>Unlimited seats without per-creator pricing</li>
-                <li>Direct invoice &amp; onboarding via VeriStack Studio</li>
+                <li>Instant <code>BUGSNAP-...</code> License Key (<strong>3 activations</strong>) via Polar.sh</li>
+                <li>Instant download of <code>bugsnap-mcp-pro-v1.0.0.zip</code> (<code>87,636 B</code>) + <code>.sha256</code></li>
+                <li>Custom org redaction rulesets, CI zero-leak gate &amp; multi-IDE prompt templates</li>
+                <li>Separated cleanly from MIT repo (<code>0</code> commercial <code>pro-pack/</code> in public Git)</li>
+                <li>Merchant of Record VAT/GST invoice &amp; 14-day full refund guarantee</li>
               </ul>
             </div>
             <div class="cta-stack">
-              <a href="https://ngrey9.github.io/veristack-studio/#contact" class="btn btn-indigo" target="_blank" rel="noopener noreferrer">Request Early Access (VeriStack Studio)</a>
-              <a href="mailto:nguyennhanqng123@gmail.com?subject=BugSnap%20MCP%20Team%20Cloud%20Inquiry" class="btn btn-outline">Email Maintainer</a>
+              <a href="https://buy.polar.sh/polar_cl_R7ydcgNGEYVaz7Nscma25HeWdJer3rkWaJkJS46xwpr" class="btn btn-primary" data-polar-checkout="bugsnap-indie" target="_blank" rel="noopener noreferrer">Buy Indie Pro — $29 Once ↗</a>
+              <a href="./refund.html" class="btn btn-outline">14-Day Refund Policy</a>
             </div>
           </div>
 
           <div class="card price-card">
             <div>
-              <h3>Custom B2B MCP Engineering</h3>
-              <div class="price tabular">$5.5k–$15k <span>fixed scope</span></div>
-              <p>Custom MCP servers, browser QA collectors, enterprise redaction policies, and CI/CD integration built to fixed-price milestones.</p>
+              <div class="pill pill-indigo pill-tight">Polar.sh Live &middot; 15 Activations + Org Rollout</div>
+              <h3>BugSnap MCP Pro — Team</h3>
+              <div class="price tabular">$99 <span>/ one-time USD</span></div>
+              <p>Flat one-time license for engineering teams &amp; agencies deploying standardized Zero-Leak MCP bug capture org-wide.</p>
               <ul class="feature-list">
-                <li>Bespoke MCP server &amp; Chrome MV3 / Playwright automation</li>
-                <li>Custom organization secret patterns &amp; compliance audits</li>
-                <li>Full client IP transfer &amp; automated verification suites</li>
-                <li>Delivered by Nguyen Thanh Nhan / VeriStack Studio</li>
+                <li>Instant <code>BUGSNAP-TEAM-...</code> License Key (<strong>15 activations</strong>) via Polar.sh</li>
+                <li>Includes full <code>bugsnap-mcp-pro-v1.0.0.zip</code> (<code>87,636 B</code>) + <code>.sha256</code> bundle</li>
+                <li>Team collector hardening guide, CI/CD redaction gates &amp; Linear/GitHub triage templates</li>
+                <li>Zero per-seat recurring SaaS tax &middot; perpetual commercial rights for one org</li>
+                <li>Need custom B2B MCP engineering (<code>$5.5k–$15k</code>)? <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">Scope via VeriStack Studio ↗</a></li>
               </ul>
             </div>
             <div class="cta-stack">
-              <a href="https://ngrey9.github.io/veristack-studio/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Explore VeriStack Studio</a>
-              <a href="mailto:nguyennhanqng123@gmail.com?subject=BugSnap%20MCP%20Custom%20B2B%20Engineering" class="btn btn-outline">Contact via Email</a>
+              <a href="https://buy.polar.sh/polar_cl_G49aQu90RoCFnpbTjUOqicAmTomKp1UQoyTC33DkfoQ" class="btn btn-indigo" data-polar-checkout="bugsnap-team" target="_blank" rel="noopener noreferrer">Buy Team Pro — $99 Once ↗</a>
+              <a href="mailto:nguyennhanqng123@gmail.com?subject=BugSnap%20MCP%20Team%20or%20Custom%20B2B%20Inquiry" class="btn btn-outline">Contact Maintainer</a>
             </div>
+          </div>
+        </div>
+
+        <div class="sha-box">
+          <div>
+            <strong>Polar.sh Commercial Pro Artifact (Delivered Privately Outside MIT Repo):</strong>
+            <code>bugsnap-mcp-pro-v1.0.0.zip</code> (87,636 bytes &middot; Instant License Key <code>BUGSNAP-...</code> / <code>BUGSNAP-TEAM-...</code> + <code>.sha256</code>)
+          </div>
+          <div class="sha-code">
+            <strong>Pro SHA-256:</strong> <code>a9984e8b8256f6c390a5a6036307086390d772d6d52e0f56def4d7b113b4844f</code>
           </div>
         </div>
       </div>

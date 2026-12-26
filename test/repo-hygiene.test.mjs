@@ -12,6 +12,10 @@ const ROOT = path.resolve(__dirname, '..');
 const DOCS_DIR = path.join(ROOT, 'docs');
 const HTML_FILES = ['index.html', 'privacy.html', 'terms.html', 'refund.html'];
 const STRICT_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';";
+const POLAR_BUGSNAP_INDIE = 'https://buy.polar.sh/polar_cl_R7ydcgNGEYVaz7Nscma25HeWdJer3rkWaJkJS46xwpr';
+const POLAR_BUGSNAP_TEAM = 'https://buy.polar.sh/polar_cl_G49aQu90RoCFnpbTjUOqicAmTomKp1UQoyTC33DkfoQ';
+const ALLOWED_POLAR_CHECKOUT_URLS = new Set([POLAR_BUGSNAP_INDIE, POLAR_BUGSNAP_TEAM]);
+const PRO_ZIP_SHA256 = 'a9984e8b8256f6c390a5a6036307086390d772d6d52e0f56def4d7b113b4844f';
 
 function loadDocsPlayground() {
   const sandbox = { module: { exports: {} }, exports: {}, URL };
@@ -179,11 +183,16 @@ test('All docs/ HTML pages have balanced tags, Strict CSP, favicon.svg, subpath-
       if (value.startsWith('https://')) {
         const u = new URL(value);
         const bannedHosts = [
-          ['buy', '.polar.sh'].join(''),
           ['exam', 'ple.com'].join(''),
           ['bugsnapmcp', '.dev'].join('')
         ];
         assert.ok(!bannedHosts.includes(u.hostname), `docs/${file}: disallowed external host ${u.hostname}`);
+        if (u.hostname === 'buy.polar.sh') {
+          assert.ok(
+            ALLOWED_POLAR_CHECKOUT_URLS.has(value),
+            `docs/${file}: unauthorized Polar.sh checkout URL ${value}`
+          );
+        }
         continue;
       }
       if (value.startsWith('#')) {
@@ -201,9 +210,16 @@ test('All docs/ HTML pages have balanced tags, Strict CSP, favicon.svg, subpath-
   }
 });
 
-test('extension/popup.js has zero innerHTML usage and repository has zero local paths, placeholders, or fake Polar URLs', () => {
+test('extension/popup.js has zero innerHTML usage and repository has zero local paths, placeholders, pro-pack leaks, or unauthorized Polar URLs', () => {
   const popupJs = fs.readFileSync(path.join(ROOT, 'extension', 'popup.js'), 'utf8');
   assert.doesNotMatch(popupJs, /\binnerHTML\b/i, 'extension/popup.js must not use innerHTML');
+
+  // Commercial Pro Pack must remain completely separate from the public MIT repository
+  assert.equal(fs.existsSync(path.join(ROOT, 'pro-pack')), false, 'pro-pack/ must not exist in public MIT repo');
+  const distEntries = fs.readdirSync(path.join(ROOT, 'dist'));
+  for (const name of distEntries) {
+    assert.equal(/pro/i.test(name), false, `Commercial Pro archive must not exist in dist/: ${name}`);
+  }
 
   const forbiddenPatterns = [
     new RegExp(['Make', 'Moneyv2'].join(''), 'i'),
@@ -213,21 +229,55 @@ test('extension/popup.js has zero innerHTML usage and repository has zero local 
     new RegExp(['\\bTO', 'DO\\b'].join('')),
     new RegExp(['\\bFIX', 'ME\\b'].join('')),
     new RegExp(['bugsnapmcp', '\\.dev'].join(''), 'i'),
-    new RegExp(['buy\\.po', 'lar\\.sh'].join(''), 'i'),
     new RegExp(['exam', 'ple\\.com'].join(''), 'i')
   ];
 
+  const polarUrlRe = /https:\/\/buy\.polar\.sh\/[^\s"')>]+/g;
   for (const absPath of collectTextFiles(ROOT)) {
     const rel = path.relative(ROOT, absPath);
     const text = fs.readFileSync(absPath, 'utf8');
     for (const pat of forbiddenPatterns) {
       assert.doesNotMatch(text, pat, `${rel} matched forbidden public-repo pattern ${pat}`);
     }
+    for (const match of text.matchAll(polarUrlRe)) {
+      assert.ok(
+        ALLOWED_POLAR_CHECKOUT_URLS.has(match[0]),
+        `${rel} contains unauthorized Polar.sh checkout URL ${match[0]}`
+      );
+    }
   }
 
-  // Verify real maintainer & CWS local-first privacy identity
+  // Verify exact 2/2 live Polar.sh checkout links and Pro SHA-256 metadata across docs/index.html, README.md, CHANGELOG.md
+  const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  const foundIndexPolar = new Set([...indexHtml.matchAll(polarUrlRe)].map((m) => m[0]));
+  assert.deepEqual(foundIndexPolar, ALLOWED_POLAR_CHECKOUT_URLS, 'docs/index.html must expose exact 2 live BugSnap MCP Pro Polar.sh links');
+  for (const url of ALLOWED_POLAR_CHECKOUT_URLS) {
+    const anchorRe = new RegExp(`<a\\b[^>]*href="${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`, 'g');
+    const anchors = [...indexHtml.matchAll(anchorRe)];
+    assert.ok(anchors.length >= 1, `docs/index.html missing <a> for ${url}`);
+    for (const [tag] of anchors) {
+      assert.match(tag, /\btarget="_blank"/, `Polar anchor missing target="_blank": ${tag}`);
+      assert.match(tag, /\brel="[^"]*noopener[^"]*noreferrer[^"]*"/, `Polar anchor missing rel="noopener noreferrer": ${tag}`);
+    }
+  }
+
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  const changelog = fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8');
+  const terms = fs.readFileSync(path.join(DOCS_DIR, 'terms.html'), 'utf8');
+  const refund = fs.readFileSync(path.join(DOCS_DIR, 'refund.html'), 'utf8');
   const privacy = fs.readFileSync(path.join(DOCS_DIR, 'privacy.html'), 'utf8');
+
+  for (const url of ALLOWED_POLAR_CHECKOUT_URLS) {
+    assert.ok(readme.includes(url), `README.md missing verified Polar.sh URL ${url}`);
+  }
+  for (const [label, content] of [['docs/index.html', indexHtml], ['README.md', readme], ['CHANGELOG.md', changelog], ['docs/terms.html', terms]]) {
+    assert.ok(content.includes(PRO_ZIP_SHA256), `${label} missing verified Pro bundle SHA-256 (${PRO_ZIP_SHA256})`);
+    assert.ok(content.includes('87,636'), `${label} missing verified Pro bundle size (87,636 B)`);
+    assert.ok(content.includes('bugsnap-mcp-pro-v1.0.0.zip'), `${label} missing bugsnap-mcp-pro-v1.0.0.zip reference`);
+  }
+  assert.ok(terms.includes('Polar.sh') && refund.includes('Polar.sh') && privacy.includes('Polar.sh'), 'Legal pages must document Polar.sh Merchant of Record');
+
+  // Verify real maintainer & CWS local-first privacy identity
   for (const expected of [
     'Nguyen Thanh Nhan',
     'NGrey9',
