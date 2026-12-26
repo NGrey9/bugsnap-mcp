@@ -1,0 +1,21 @@
+# Dependencies & caches
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Local SQLite databases, WAL journals & auth tokens
+*.db
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+collector.token
+
+# Environment & local secrets
+.env
+.env.*
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db

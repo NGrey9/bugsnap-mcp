@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BugSnap MCP Capture</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon-32.png" alt="BugSnap MCP" class="logo" width="24" height="24" />
+        <div>
+          <h1>BugSnap MCP</h1>
+          <span class="subtitle">Zero-Leak AI Bug Context</span>
+        </div>
+      </div>
+      <div id="security-badge" class="badge badge-safe" title="All secrets and PII are scrubbed locally before storage or export">
+        Zero-Leak Ready
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <button id="btn-capture" class="btn btn-primary" type="button">Capture / Refresh</button>
+      <button id="btn-pick" class="btn btn-ghost" type="button">Pick Element</button>
+      <button id="btn-clear" class="btn btn-ghost" type="button" title="Clear buffer">Clear</button>
+    </section>
+
+    <div id="status-banner" class="banner hidden" role="status"></div>
+
+    <section class="stats-grid" aria-label="Capture counters">
+      <div class="stat-card">
+        <span class="stat-label">Console</span>
+        <strong id="count-console" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Network &ge;400</span>
+        <strong id="count-network" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Scrubbed</span>
+        <strong id="count-redacted" class="stat-value stat-safe">0</strong>
+      </div>
+    </section>
+
+    <section class="meta-bar" id="meta-bar">
+      <div class="meta-row">
+        <span class="meta-key">URL</span>
+        <code id="meta-url" class="meta-val">Click Capture on an active tab...</code>
+      </div>
+      <div class="meta-row hidden" id="meta-dom-row">
+        <span class="meta-key">DOM</span>
+        <code id="meta-dom" class="meta-val"></code>
+      </div>
+    </section>
+
+    <section class="inputs">
+      <input id="input-title" type="text" placeholder="Bug title (auto-inferred if blank)" autocomplete="off" />
+      <textarea id="input-notes" rows="2" placeholder="Optional repro notes for your AI coding agent..."></textarea>
+    </section>
+
+    <section class="tabs">
+      <div class="tab-header">
+        <button class="tab-btn active" data-tab="console" type="button">Console Errors</button>
+        <button class="tab-btn" data-tab="network" type="button">Failed Network</button>
+      </div>
+      <div id="list-console" class="log-list"></div>
+      <div id="list-network" class="log-list hidden"></div>
+    </section>
+
+    <section class="actions">
+      <button id="btn-copy-prompt" class="btn btn-emerald full" type="button">Copy AI Fix Prompt (1-click)</button>
+      <div class="action-row">
+        <button id="btn-download-json" class="btn btn-secondary" type="button">Download Redacted Bundle (.json)</button>
+        <button id="btn-copy-gh" class="btn btn-secondary" type="button">Copy GitHub Issue</button>
+      </div>
+      <button id="btn-send-mcp" class="btn btn-indigo full" type="button">Send to Local/Cloud MCP Collector</button>
+    </section>
+
+    <div id="mcp-uri-box" class="uri-box hidden">
+      <span class="uri-label">MCP URI ready:</span>
+      <code id="mcp-uri-text"></code>
+      <button id="btn-copy-uri" class="btn btn-mini" type="button">Copy</button>
+    </div>
+
+    <details class="settings">
+      <summary>Collector &amp; MCP Settings (127.0.0.1 / Cloud)</summary>
+      <div class="settings-body">
+        <label>
+          <span>Collector Endpoint URL</span>
+          <input id="setting-url" type="url" placeholder="http://127.0.0.1:4747/api/v1/snaps" />
+        </label>
+        <label>
+          <span>Collector Auth Token</span>
+          <input id="setting-token" type="password" placeholder="bsnap_..." autocomplete="off" />
+        </label>
+        <label class="checkbox-row">
+          <input id="setting-watermark" type="checkbox" checked />
+          <span>Include attribution footer in GitHub Issue export</span>
+        </label>
+        <button id="btn-save-settings" class="btn btn-secondary full" type="button">Save Settings</button>
+      </div>
+    </details>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "name": "bugsnap-mcp",
+  "version": "1.0.0",
+  "description": "Zero-Leak Chrome Extension MV3 + Real stdio JSON-RPC 2.0 MCP Server & Local Loopback Collector for AI Coding Agents",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nguyen Thanh Nhan <nguyennhanqng123@gmail.com> (https://ngrey9.github.io/veristack-studio/)",
+  "homepage": "https://ngrey9.github.io/bugsnap-mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NGrey9/bugsnap-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NGrey9/bugsnap-mcp/issues"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "bugsnap-mcp": "./mcp-server/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/bugsnap.d.ts",
+      "import": "./core/index.mjs"
+    },
+    "./redactor": "./core/redactor.mjs",
+    "./formatter": "./core/formatter.mjs",
+    "./schema": "./core/schema.mjs",
+    "./mcp": "./mcp-server/mcp-protocol.mjs",
+    "./collector": "./mcp-server/collector.mjs",
+    "./store": "./mcp-server/store.mjs"
+  },
+  "files": [
+    "core/",
+    "mcp-server/",
+    "extension/",
+    "types/",
+    "dist/bugsnap-mcp-v1.0.0.zip",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build:icons": "node scripts/generate-icons.mjs",
+    "build:extension": "node scripts/build-extension.mjs",
+    "build": "node scripts/generate-icons.mjs && node scripts/build-extension.mjs",
+    "start:mcp": "node mcp-server/index.mjs",
+    "start:collector": "node mcp-server/cli.mjs collector",
+    "print:config": "node mcp-server/cli.mjs config",
+    "test": "node --test test/*.test.mjs",
+    "test:chromium": "python scripts/test-chromium-mv3.py",
+    "test:all": "node --test test/*.test.mjs && python scripts/test-chromium-mv3.py"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "chrome-extension",
+    "manifest-v3",
+    "bug-reporter",
+    "devtools",
+    "redaction",
+    "secret-scanning",
+    "pii-redaction",
+    "claude-desktop",
+    "cursor",
+    "vscode",
+    "windsurf",
+    "claude-code"
+  ]
+}

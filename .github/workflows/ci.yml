@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, Redaction & MCP E2E (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Build deterministic PNG icons & Chrome MV3 ZIP package
+        run: npm run build
+
+      - name: Verify extension/vendor stays in sync with canonical core/
+        run: git diff --exit-code extension/vendor/
+
+      - name: Run full unit, adversarial redactor, collector, stdio MCP & repo hygiene test suite
+        run: npm test
+
+      - name: Verify ZIP archive integrity & print SHA-256
+        shell: bash
+        run: |
+          python3 -c "import zipfile, hashlib, pathlib; p=pathlib.Path('dist/bugsnap-mcp-v1.0.0.zip'); zf=zipfile.ZipFile(p); assert zf.testzip() is None; names=zf.namelist(); assert 'manifest.json' in names and all('\\\\' not in n for n in names); print(f'OK {p} ({len(names)} entries) SHA256={hashlib.sha256(p.read_bytes()).hexdigest()}')"
