@@ -1,14 +1,26 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DOCS_DIR = path.join(ROOT, 'docs');
 const HTML_FILES = ['index.html', 'privacy.html', 'terms.html', 'refund.html'];
+const STRICT_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';";
+
+function loadDocsPlayground() {
+  const sandbox = { module: { exports: {} }, exports: {}, URL };
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(fs.readFileSync(path.join(DOCS_DIR, 'app.js'), 'utf8'), sandbox, {
+    filename: 'docs/app.js'
+  });
+  return sandbox.module.exports;
+}
 
 const VOID_TAGS = new Set([
   'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
@@ -97,15 +109,19 @@ test('Required MIT open-source governance, Glama, CI & GitHub Pages files exist'
     'package.json',
     'dist/bugsnap-mcp-v1.0.0.zip',
     'docs/.nojekyll',
+    'docs/favicon.svg',
     'docs/PRIVACY_POLICY.md',
     'docs/index.html',
     'docs/privacy.html',
     'docs/terms.html',
     'docs/refund.html',
-    'docs/styles.css'
+    'docs/styles.css',
+    'docs/app.js'
   ]) {
     assert.equal(fs.existsSync(path.join(ROOT, rel)), true, `Missing required file: ${rel}`);
   }
+
+  execFileSync(process.execPath, ['--check', path.join(DOCS_DIR, 'app.js')], { stdio: 'pipe' });
 
   assert.equal(fs.statSync(path.join(DOCS_DIR, '.nojekyll')).size, 0, 'docs/.nojekyll must be 0 bytes');
 
@@ -124,19 +140,31 @@ test('dist/bugsnap-mcp-v1.0.0.zip SHA-256 matches README.md, CHANGELOG.md, and d
   }
 });
 
-test('All docs/ HTML pages have balanced tags, subpath-safe links, zero CDNs, zero inline JS/styles', () => {
+test('All docs/ HTML pages have balanced tags, Strict CSP, favicon.svg, subpath-safe links, zero CDNs, zero inline JS/styles', () => {
   const parsedByFile = new Map();
   for (const file of HTML_FILES) {
     const html = fs.readFileSync(path.join(DOCS_DIR, file), 'utf8');
-    parsedByFile.set(file, inspectHtmlDocument(html, `docs/${file}`));
+    const parsed = inspectHtmlDocument(html, `docs/${file}`);
+    parsedByFile.set(file, parsed);
 
+    assert.ok(parsed.ids.has('nav-toggle'), `docs/${file}: missing #nav-toggle`);
+    assert.ok(parsed.ids.has('primary-nav'), `docs/${file}: missing #primary-nav`);
+    assert.ok(html.includes(STRICT_CSP), `docs/${file}: missing required Strict CSP meta directive`);
+    assert.match(html, /<link\b[^>]*rel="icon"[^>]*href="\.\/favicon\.svg"/i, `docs/${file}: missing ./favicon.svg link`);
     assert.doesNotMatch(html, /\bon[a-z]+\s*=/i, `docs/${file}: inline event handler forbidden`);
     assert.doesNotMatch(html, /\bstyle\s*=/i, `docs/${file}: inline style attribute forbidden`);
     assert.doesNotMatch(html, /\binnerHTML\b/i, `docs/${file}: innerHTML forbidden`);
+    assert.doesNotMatch(html, /\bouterHTML\b/i, `docs/${file}: outerHTML forbidden`);
     assert.doesNotMatch(html, /<script\b[^>]*src="https?:/i, `docs/${file}: external script forbidden`);
     assert.doesNotMatch(html, /<link\b[^>]*href="https?:/i, `docs/${file}: external stylesheet/font forbidden`);
     assert.doesNotMatch(html, /fonts\.googleapis\.com|cdn\.jsdelivr\.net|unpkg\.com|googletagmanager\.com|google-analytics\.com/i, `docs/${file}: external CDN or tracker forbidden`);
   }
+
+  const docsAppJs = fs.readFileSync(path.join(DOCS_DIR, 'app.js'), 'utf8');
+  for (const sink of [/\binnerHTML\b/i, /\bouterHTML\b/i, /\binsertAdjacentHTML\s*\(/i, /\bdocument\.write\s*\(/i, /\beval\s*\(/, /\bnew\s+Function\s*\(/]) {
+    assert.doesNotMatch(docsAppJs, sink, `docs/app.js matched forbidden sink ${sink}`);
+  }
+  assert.doesNotMatch(docsAppJs, /fonts\.googleapis\.com|cdn\.jsdelivr\.net|unpkg\.com|googletagmanager\.com|google-analytics\.com/i, 'docs/app.js must not reference external CDNs/trackers');
 
   for (const [file, { ids, refs }] of parsedByFile.entries()) {
     for (const { attr, value } of refs) {
@@ -233,4 +261,56 @@ test('Zero contiguous secret literals that could trigger GitHub Push Protection 
       assert.doesNotMatch(text, re, `${rel} contains contiguous ${name} literal that triggers GitHub Push Protection (GH013)`);
     }
   }
+});
+
+test('v1.1.0 Live PII-Redacted Bug Bundle & MCP JSON-RPC Inspector: 3 presets, Zero-Leak audit, MCP preview & Release v1.0.0 CTA', () => {
+  const pg = loadDocsPlayground();
+  assert.equal(pg.PLAYGROUND_VERSION, '1.1.0');
+  assert.ok(pg.PRESETS['checkout-500'], 'missing checkout-500 preset');
+  assert.ok(pg.PRESETS['react-graphql'], 'missing react-graphql preset');
+  assert.ok(pg.PRESETS['clean-bundle'], 'missing clean-bundle preset');
+
+  // Preset 1: Checkout 500 + Leaked Auth/Stripe Token
+  const p1 = pg.inspectInputText(JSON.stringify(pg.PRESETS['checkout-500'].bundle));
+  assert.equal(p1.zeroLeak.clean, true, `Preset 1 leaked secrets: ${JSON.stringify(p1.zeroLeak.findings)}`);
+  assert.ok(p1.report.totalRedactions >= 10, `Expected >= 10 redactions for checkout-500, got ${p1.report.totalRedactions}`);
+  const p1Str = JSON.stringify(p1.redacted);
+  for (const leaked of ['alice.chen@acme-payments.test', 'CheckoutUserPass2026!', '4532-0151-1283-0366', 'ProdDbPass2026!', 'sess_raw_91827364']) {
+    assert.equal(p1Str.includes(leaked), false, `Preset 1 leaked raw secret: ${leaked}`);
+  }
+  assert.equal(p1Str.includes('9876543210123451'), true, 'Expected safe non-Luhn orderId preserved');
+
+  // Preset 2: React Hydration & GraphQL Failure + Session PII
+  const p2 = pg.inspectInputText(JSON.stringify(pg.PRESETS['react-graphql'].bundle));
+  assert.equal(p2.zeroLeak.clean, true, `Preset 2 leaked secrets: ${JSON.stringify(p2.zeroLeak.findings)}`);
+  assert.ok(p2.report.totalRedactions >= 7, `Expected >= 7 redactions for react-graphql, got ${p2.report.totalRedactions}`);
+  assert.equal(p2.redacted.consoleEntries.length, 2);
+  assert.equal(p2.redacted.networkFailures.length, 1);
+  const p2Str = JSON.stringify(p2.redacted);
+  for (const leaked of ['maria.silva@acme-cloud.test', 'raw_gql_sid_4419', 'raw_set_cookie_val_9912', 'rt_raw_8877665544332211']) {
+    assert.equal(p2Str.includes(leaked), false, `Preset 2 leaked raw PII: ${leaked}`);
+  }
+
+  // Preset 3: Clean Pre-Sanitized Production Bundle
+  const p3 = pg.inspectInputText(JSON.stringify(pg.PRESETS['clean-bundle'].bundle));
+  assert.equal(p3.zeroLeak.clean, true);
+  assert.equal(p3.report.totalRedactions, 0);
+
+  // Live MCP JSON-RPC 2.0 Preview (tools/call -> bugsnap_get_bundle)
+  const mcp = pg.buildMcpJsonRpcPreview(p3.redacted, 'bugsnap_get_bundle');
+  assert.equal(mcp.request.jsonrpc, '2.0');
+  assert.equal(mcp.request.method, 'tools/call');
+  assert.equal(mcp.request.params.name, 'bugsnap_get_bundle');
+  assert.equal(mcp.response.result._meta.zeroLeakVerified, true);
+  assert.equal(pg.verifyZeroLeak(mcp.response).clean, true);
+
+  // XSS raw paste normalization safety
+  const xssRes = pg.inspectInputText('<img src=x onerror=window.__xss=1>');
+  assert.equal(xssRes.zeroLeak.clean, true);
+  assert.equal(xssRes.redacted.consoleEntries.length, 1);
+
+  // Verify direct v1.0.0 release link & VeriStack Studio CTA
+  const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0'), 'docs/index.html missing direct Release v1.0.0 link');
+  assert.ok(indexHtml.includes('https://ngrey9.github.io/veristack-studio/'), 'docs/index.html missing VeriStack Studio CTA');
 });

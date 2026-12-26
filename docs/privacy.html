@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
   <title>Privacy Policy — BugSnap MCP</title>
   <meta name="description" content="100% local-first, zero-telemetry Privacy Policy for BugSnap MCP Capture (Chrome Extension MV3) and BugSnap MCP Server." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -14,15 +16,19 @@
     <div class="container nav-inner">
       <a href="./index.html" class="brand">
         <span class="brand-mark" aria-hidden="true">BS</span>
-        <span>BugSnap MCP</span>
+        <span>
+          BugSnap MCP
+          <span class="brand-sub">v1.1.0 · MIT Open Source</span>
+        </span>
       </a>
-      <div class="nav-links">
-        <a href="./index.html">Home</a>
-        <a href="./privacy.html">Privacy</a>
-        <a href="./terms.html">Terms</a>
-        <a href="./refund.html">Refunds</a>
-        <a href="https://github.com/NGrey9/bugsnap-mcp">GitHub</a>
-      </div>
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./privacy.html">Privacy</a></li>
+        <li><a href="./terms.html">Terms</a></li>
+        <li><a href="./refund.html">Refunds</a></li>
+        <li><a href="https://github.com/NGrey9/bugsnap-mcp">GitHub</a></li>
+      </ul>
     </div>
   </nav>
 
@@ -117,5 +123,6 @@
       </div>
     </div>
   </footer>
+  <script src="./app.js" defer></script>
 </body>
 </html>

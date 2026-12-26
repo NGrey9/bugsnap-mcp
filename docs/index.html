@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BugSnap MCP — Zero-Leak Chrome MV3 Bug Capture &amp; Real stdio MCP Server</title>
-  <meta name="description" content="Open-source MIT Chrome Extension MV3 + zero-dependency Node.js stdio MCP Server with 3-layer local Zero-Leak secret and PII redaction for Claude Desktop, Cursor, VS Code, Windsurf, and Claude Code." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
+  <title>BugSnap MCP v1.1.0 — Live PII-Redacted Bug Bundle &amp; MCP JSON-RPC Inspector</title>
+  <meta name="description" content="Zero-install client-side PII-Redacted Bug Bundle &amp; MCP JSON-RPC 2.0 Inspector (v1.1.0), plus open-source MIT Chrome Extension MV3 and zero-dependency Node.js stdio MCP Server for Claude Code, Cursor, VS Code, and Windsurf." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -14,66 +16,244 @@
     <div class="container nav-inner">
       <a href="./index.html" class="brand">
         <span class="brand-mark" aria-hidden="true">BS</span>
-        <span>BugSnap MCP</span>
+        <span>
+          BugSnap MCP
+          <span class="brand-sub">v1.1.0 · Zero-Leak MV3 + stdio MCP</span>
+        </span>
       </a>
-      <div class="nav-links">
-        <a href="#zero-leak">Zero-Leak</a>
-        <a href="#mcp">MCP Setup</a>
-        <a href="#tools">Tools</a>
-        <a href="#pricing">Pricing &amp; B2B</a>
-        <a href="./privacy.html">Privacy</a>
-        <a href="https://github.com/NGrey9/bugsnap-mcp">GitHub</a>
-      </div>
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="#inspector">Live Inspector</a></li>
+        <li><a href="#zero-leak">Zero-Leak</a></li>
+        <li><a href="#mcp">MCP Setup</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#pricing">Pricing &amp; B2B</a></li>
+        <li><a href="./privacy.html">Privacy</a></li>
+        <li><a class="btn btn-primary btn-sm" href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Download v1.0.0</a></li>
+      </ul>
     </div>
   </nav>
 
   <main id="main-content">
     <section class="hero">
-      <div class="container">
-        <div class="pill">MIT Open Source &middot; Chrome MV3 + Real stdio MCP Server &middot; 0 Runtime Dependencies</div>
-        <h1>Zero-Leak Browser Bug Context Straight Into Your AI Coding Agent</h1>
-        <p class="lead">
-          Capture console errors, failed network requests (&ge;400 / timeouts), DOM selectors, and minimal HAR 1.2 traces on demand,
-          scrub <strong>100% of secrets and PII locally inside Chrome</strong>, and expose structured bug bundles over
-          standard <strong>Model Context Protocol (MCP) JSON-RPC 2.0 stdio</strong> to Claude Desktop, Cursor, VS Code, Windsurf, and Claude Code.
-        </p>
-        <div class="hero-cta">
-          <a href="https://github.com/NGrey9/bugsnap-mcp/releases" class="btn btn-primary">Download v1.0.0 ZIP (MIT Free)</a>
-          <a href="#mcp" class="btn btn-indigo">Configure MCP Server</a>
-          <a href="https://ngrey9.github.io/veristack-studio/#contact" class="btn btn-outline">Team &amp; B2B Inquiry</a>
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            v1.1.0 Live Playground &middot; Strict CSP &middot; Chrome MV3 + Real stdio MCP &middot; 0 Runtime Deps
+          </div>
+          <h1>Live PII-Redacted Bug Bundle &amp; MCP JSON-RPC Inspector</h1>
+          <p class="lead">
+            Paste real browser network/console failure logs right in your browser to watch BugSnap&rsquo;s
+            <strong>3-layer Zero-Leak engine</strong> scrub Bearer JWTs, Stripe/API keys, Cookies, emails, and Luhn credit
+            cards locally before inspecting live <strong>MCP JSON-RPC 2.0</strong> payloads for Claude Code, Cursor,
+            VS Code, Windsurf, and Claude Desktop.
+          </p>
+          <div class="hero-cta">
+            <a href="#inspector" class="btn btn-primary">Launch Live Redactor &amp; MCP Inspector</a>
+            <a href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" class="btn btn-indigo" target="_blank" rel="noopener noreferrer">Download Release v1.0.0 ZIP (MIT)</a>
+            <a href="https://ngrey9.github.io/veristack-studio/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ 100% Offline Browser Redaction (connect-src 'none')</span>
+            <span>✓ Minimal MV3 Permissions: <code>activeTab</code>, <code>storage</code>, <code>scripting</code></span>
+            <span>✓ Zero <code>&lt;all_urls&gt;</code> &middot; Zero Telemetry</span>
+          </div>
         </div>
-        <div class="trust-row">
-          <span>Minimal MV3 Permissions: <code>activeTab</code>, <code>storage</code>, <code>scripting</code></span>
-          <span>Zero <code>&lt;all_urls&gt;</code> &middot; Zero Cookie Access &middot; Zero Telemetry</span>
-          <span>Maintained by Nguyen Thanh Nhan (VeriStack Studio / NGrey9)</span>
+
+        <aside class="hero-panel" aria-label="3-Layer Zero-Leak Security Architecture">
+          <div class="hero-panel-header">
+            <span>ZERO-LEAK SECURITY PIPELINE</span>
+            <span>0 BYTES UPLOADED</span>
+          </div>
+          <ul class="layer-list">
+            <li class="layer-item">
+              <div>
+                <strong>Layer 1 · In-Browser Scrubbing</strong>
+                <small>Headers, URLs, nested JSON, form bodies, DOM &amp; Luhn cards redacted locally</small>
+              </div>
+              <span class="tag-pill tag-ok">MV3 + DOCS</span>
+            </li>
+            <li class="layer-item">
+              <div>
+                <strong>Layer 2 · Loopback Collector Audit</strong>
+                <small><code>127.0.0.1:4747</code> re-redacts + <code>verifyZeroLeak()</code> before SQLite WAL</small>
+              </div>
+              <span class="tag-pill tag-indigo">HMAC + CORS</span>
+            </li>
+            <li class="layer-item">
+              <div>
+                <strong>Layer 3 · MCP stdout Output Gate</strong>
+                <small>Asserts 0 residual leaks on every JSON-RPC 2.0 tool &amp; resource response</small>
+              </div>
+              <span class="tag-pill tag-ok">0 LEAKS</span>
+            </li>
+          </ul>
+          <p class="panel-footnote">
+            Verified Chrome MV3 package <code>bugsnap-mcp-v1.0.0.zip</code> published on GitHub Releases &mdash; maintained by Nguyen Thanh Nhan (<code>NGrey9</code>).
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="inspector">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-indigo">v1.1.0 Zero-Install Interactive Playground &middot; Strict CSP &middot; 100% Offline</span>
+          <h2 class="section-title">Live PII-Redacted Bug Bundle &amp; MCP JSON-RPC Inspector</h2>
+          <p class="section-sub">
+            Test <strong>3 realistic production failure presets</strong> below &mdash; or paste your own raw JSON
+            network/console trace &mdash; to inspect <strong>Side-by-Side Raw vs. Redacted Diffs</strong>, preview live
+            <strong>MCP JSON-RPC 2.0</strong> (<code>tools/call</code> &rarr; <code>bugsnap_get_bundle</code>), and
+            download a 100% Zero-Leak verified <code>.json</code> bug bundle.
+          </p>
+        </div>
+
+        <div class="wb-shell">
+          <div class="wb-topbar">
+            <div class="preset-row" role="group" aria-label="Bug Bundle Inspection Presets">
+              <button type="button" class="preset-btn is-active" id="preset-checkout-500" data-preset="checkout-500" aria-pressed="true">
+                <span>1. Checkout 500 + Auth/Stripe Leak</span>
+                <span class="tag-pill tag-danger">PII + KEYS</span>
+              </button>
+              <button type="button" class="preset-btn" id="preset-react-graphql" data-preset="react-graphql" aria-pressed="false">
+                <span>2. React Hydration &amp; GraphQL + Session PII</span>
+                <span class="tag-pill tag-warn">GQL 502</span>
+              </button>
+              <button type="button" class="preset-btn" id="preset-clean-bundle" data-preset="clean-bundle" aria-pressed="false">
+                <span>3. Clean Pre-Sanitized Production Bundle</span>
+                <span class="tag-pill tag-ok">0 LEAKS</span>
+              </button>
+            </div>
+
+            <div class="wb-toolbar-actions">
+              <label class="file-upload-label" for="bs-file-upload">
+                Load Local .json
+                <input id="bs-file-upload" class="sr-only" type="file" accept=".json,.log,.txt,application/json,text/plain" />
+              </label>
+            </div>
+          </div>
+
+          <div class="wb-kpi-grid" aria-live="polite">
+            <div class="kpi-card is-clean" id="kpi-zeroleak-card">
+              <div class="kpi-label">Zero-Leak Self-Audit</div>
+              <div class="kpi-val tabular val-ok" id="kpi-zeroleak-val">0 LEAKS · PASS</div>
+              <div class="kpi-sub" id="kpi-zeroleak-sub">verifyZeroLeak() double-checked</div>
+            </div>
+            <div class="kpi-card is-alert" id="kpi-blocked-card">
+              <div class="kpi-label">Secrets &amp; PII Blocked</div>
+              <div class="kpi-val tabular val-danger" id="kpi-blocked-val">0 Blocked</div>
+              <div class="kpi-sub" id="kpi-blocked-sub">Scrubbed locally before AI egress</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Captured Failure Signals</div>
+              <div class="kpi-val tabular" id="kpi-signals-val">2 Console · 1 HTTP</div>
+              <div class="kpi-sub" id="kpi-signals-sub">Severity: CRITICAL</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Active MCP Tool Preview</div>
+              <div class="kpi-val tabular val-indigo" id="kpi-mcp-val">bugsnap_get_bundle</div>
+              <div class="kpi-sub" id="kpi-mcp-sub">JSON-RPC 2.0 stdio</div>
+            </div>
+          </div>
+
+          <div class="category-strip" id="bs-category-strip" aria-live="polite">
+            <strong>Scrubbed Categories:</strong>
+          </div>
+
+          <div class="wb-input-panel">
+            <div class="wb-panel-head">
+              <h3 class="wb-panel-title">Raw Network / Console JSON Input (Never Leaves Browser)</h3>
+              <span class="wb-panel-meta">Supports canonical BugSnap JSON, raw network/console JSON, or plain-text traces</span>
+            </div>
+            <label class="sr-only" for="bs-raw-input">Raw Bug Bundle or Console/Network JSON</label>
+            <textarea id="bs-raw-input" class="json-editor" spellcheck="false" aria-label="Raw Bug Bundle or Console/Network JSON"></textarea>
+            <div class="wb-action-bar">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-download-bundle">Download Redacted BugSnap Bundle (.json)</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-copy-redacted">Copy Redacted JSON</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-copy-mcp">Copy MCP JSON-RPC Request</button>
+            </div>
+            <div class="status-banner is-ok" id="bs-status-banner" role="status" aria-live="polite">
+              Ready — running Zero-Leak redaction 100% locally in your browser.
+            </div>
+          </div>
+
+          <div class="sbs-grid">
+            <div class="wb-panel">
+              <div class="wb-panel-head">
+                <h3 class="wb-panel-title">Raw Normalized Input (Sensitive Lines Highlighted)</h3>
+                <span class="tag-pill tag-danger">NEVER SENT TO AI</span>
+              </div>
+              <div class="diff-viewer" id="bs-raw-viewer" aria-label="Raw Bug Bundle Lines"></div>
+            </div>
+
+            <div class="wb-panel">
+              <div class="wb-panel-head">
+                <h3 class="wb-panel-title">Zero-Leak Redacted BugSnap Bundle</h3>
+                <span class="wb-panel-meta" id="bs-diff-meta">Scrubbed lines highlighted</span>
+              </div>
+              <div class="diff-viewer" id="bs-redacted-viewer" aria-label="Redacted Bug Bundle Lines"></div>
+            </div>
+          </div>
+
+          <div class="wb-panel mcp-panel">
+            <div class="wb-panel-head">
+              <div>
+                <h3 class="wb-panel-title">Live MCP JSON-RPC 2.0 Inspector (Claude Code / Cursor / Windsurf)</h3>
+                <span class="wb-panel-meta" id="bs-mcp-meta">tools/call -&gt; bugsnap_get_bundle</span>
+              </div>
+              <div class="tab-group" role="tablist" aria-label="MCP JSON-RPC Method Preview">
+                <button type="button" class="tab-btn is-active" id="tab-mcp-bundle" data-mcp-mode="bugsnap_get_bundle" role="tab" aria-selected="true">bugsnap_get_bundle</button>
+                <button type="button" class="tab-btn" id="tab-mcp-snap" data-mcp-mode="get_bug_snap" role="tab" aria-selected="false">get_bug_snap</button>
+                <button type="button" class="tab-btn" id="tab-mcp-prompt" data-mcp-mode="get_ai_fix_context" role="tab" aria-selected="false">get_ai_fix_context</button>
+                <button type="button" class="tab-btn" id="tab-mcp-resource" data-mcp-mode="resources_read" role="tab" aria-selected="false">resources/read</button>
+              </div>
+            </div>
+            <div class="mcp-split">
+              <div>
+                <div class="mcp-subhead">
+                  <span>JSON-RPC 2.0 REQUEST (stdin)</span>
+                  <span class="tag-pill tag-indigo">MCP 2025-03-26</span>
+                </div>
+                <pre class="mcp-pre" id="bs-mcp-request"></pre>
+              </div>
+              <div>
+                <div class="mcp-subhead">
+                  <span>JSON-RPC 2.0 RESPONSE (stdout)</span>
+                  <span class="tag-pill tag-ok">ZERO-LEAK VERIFIED</span>
+                </div>
+                <pre class="mcp-pre" id="bs-mcp-response"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="wb-footer-cta">
+            <p>
+              <strong>Ready for 1-click browser capture directly inside Chrome + Claude Code / Cursor?</strong>
+              Install the verified MIT Chrome MV3 Release <code>v1.0.0</code> or explore custom MCP engineering at VeriStack Studio.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-sm" href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Download Release v1.0.0 ZIP</a>
+              <a class="btn btn-outline btn-sm" href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+              <a class="btn btn-outline btn-sm" href="https://github.com/NGrey9/bugsnap-mcp" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section" id="zero-leak">
       <div class="container">
-        <h2 class="section-title">3-Layer Zero-Leak Security Engine (100% Local Before Storage or Egress)</h2>
-        <p class="section-sub">
-          Every captured snapshot is deterministically scrubbed inside Chrome before touching <code>chrome.storage.local</code> or the clipboard,
-          re-redacted and verified by <code>verifyZeroLeak()</code> before SQLite WAL persistence, and gated again before crossing MCP <code>stdout</code>.
-        </p>
-        <div class="grid-2">
-          <div class="card">
-            <span class="code-label danger">Raw Browser Failure (Never Persisted)</span>
-            <pre class="code-block">POST /api/v1/checkout?api_key=AIzaSySampleKey1234567890abcdef
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiYSJ9.sig12345
-Cookie: session_id=raw_cookie_secret_98765
-{"email":"alice@acme.test","password":"S3cr3t!","token":"ghp_1234567890abcdefghijklmnop"}</pre>
-          </div>
-          <div class="card">
-            <span class="code-label safe">BugSnap Zero-Leak Output (Idempotent &amp; Verified)</span>
-            <pre class="code-block">POST /api/v1/checkout?api_key=[REDACTED:QUERY_PARAM]
-Authorization: Bearer [REDACTED:BEARER_TOKEN]
-Cookie: [REDACTED:COOKIE]
-{"email":"[REDACTED:EMAIL_FIELD]","password":"[REDACTED:PASSWORD_FIELD]","token":"[REDACTED:SECRET_TOKEN]"}</pre>
-          </div>
+        <div class="section-header">
+          <h2 class="section-title">3-Layer Zero-Leak Security Engine (100% Local Before Storage or Egress)</h2>
+          <p class="section-sub">
+            Every captured snapshot is deterministically scrubbed inside Chrome before touching <code>chrome.storage.local</code> or the clipboard,
+            re-redacted and verified by <code>verifyZeroLeak()</code> before SQLite WAL persistence, and gated again before crossing MCP <code>stdout</code>.
+          </p>
         </div>
-        <div class="grid-3 mt-18">
+        <div class="grid-3">
           <div class="card">
             <h3>Secrets &amp; Tokens Scrubbed</h3>
             <p>Bearer/Basic auth (case-insensitive), Cookie/Set-Cookie, JWTs, OpenAI/Stripe <code>sk-</code>/<code>sk_live_</code>, GitHub <code>ghp_</code>/<code>github_pat_</code>, Slack <code>xoxb-</code>, Google <code>AIza</code>, AWS <code>AKIA</code>, PEM blocks, and database URLs.</p>
@@ -92,11 +272,15 @@ Cookie: [REDACTED:COOKIE]
 
     <section class="section" id="mcp">
       <div class="container">
-        <h2 class="section-title">Quickstart: Chrome MV3 + Native MCP Setup</h2>
-        <p class="section-sub">
-          Requires <strong>Node.js &ge; 22.13</strong> (verified on Node.js 24.11.1) with <strong>zero external npm dependencies</strong>.
-          Clone the repository or unpack <code>dist/bugsnap-mcp-v1.0.0.zip</code> in <code>chrome://extensions</code>, then wire your IDE to <code>mcp-server/index.mjs</code>.
-        </p>
+        <div class="section-header">
+          <h2 class="section-title">Quickstart: Chrome MV3 + Native MCP Setup</h2>
+          <p class="section-sub">
+            Requires <strong>Node.js &ge; 22.13</strong> (verified on Node.js 24.11.1) with <strong>zero external npm dependencies</strong>.
+            Clone the repository or unpack <code>dist/bugsnap-mcp-v1.0.0.zip</code> from
+            <a href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0</a>
+            in <code>chrome://extensions</code>, then wire your IDE to <code>mcp-server/index.mjs</code>.
+          </p>
+        </div>
         <div class="grid-2">
           <div class="card">
             <h3>1. Add to Claude Desktop / Cursor / VS Code / Windsurf</h3>
@@ -127,7 +311,9 @@ node mcp-server/cli.mjs config</pre>
 
         <div class="sha-box">
           <div>
-            <strong>Release Artifact:</strong> <code>dist/bugsnap-mcp-v1.0.0.zip</code> (38,252 bytes &middot; 13 POSIX entries &middot; Chrome MV3)
+            <strong>Release Artifact:</strong>
+            <a href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>dist/bugsnap-mcp-v1.0.0.zip</code></a>
+            (38,252 bytes &middot; 13 POSIX entries &middot; Chrome MV3)
           </div>
           <div class="sha-code">
             <strong>SHA-256:</strong> <code>0ec5f4c8cac80b344e835849b398fed4a3d0d87ef36c82477e757faf16215624</code>
@@ -138,10 +324,12 @@ node mcp-server/cli.mjs config</pre>
 
     <section class="section" id="tools">
       <div class="container">
-        <h2 class="section-title">Included MCP Tools &amp; Resources</h2>
-        <p class="section-sub">
-          Implemented over standard newline-delimited JSON-RPC 2.0 <code>stdio</code> (MCP protocol versions <code>2025-03-26</code> &amp; <code>2024-11-05</code>).
-        </p>
+        <div class="section-header">
+          <h2 class="section-title">Included MCP Tools &amp; Resources</h2>
+          <p class="section-sub">
+            Implemented over standard newline-delimited JSON-RPC 2.0 <code>stdio</code> (MCP protocol versions <code>2025-03-26</code> &amp; <code>2024-11-05</code>).
+          </p>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -195,20 +383,22 @@ node mcp-server/cli.mjs config</pre>
 
     <section class="section" id="pricing">
       <div class="container">
-        <h2 class="section-title">Open-Source Core &amp; Commercial B2B Options</h2>
-        <p class="section-sub">
-          The complete Chrome MV3 Extension, Local Loopback Collector, Zero-Leak Redactor, and stdio MCP Server are <strong>MIT-licensed and free forever ($0)</strong>.
-          For hosted team workspaces or custom enterprise MCP engineering, contact VeriStack Studio directly — no fabricated checkout links or hidden seat taxes.
-        </p>
+        <div class="section-header">
+          <h2 class="section-title">Open-Source Core &amp; Commercial B2B Options</h2>
+          <p class="section-sub">
+            The complete Chrome MV3 Extension, Local Loopback Collector, Zero-Leak Redactor, and stdio MCP Server are <strong>MIT-licensed and free forever ($0)</strong>.
+            For hosted team workspaces or custom enterprise MCP engineering, contact VeriStack Studio directly — no fabricated checkout links or hidden seat taxes.
+          </p>
+        </div>
         <div class="grid-3">
           <div class="card price-card featured">
             <div>
               <div class="pill pill-tight">MIT Open Source &middot; Available Now</div>
               <h3>Free Local</h3>
-              <div class="price">$0 <span>/ forever</span></div>
+              <div class="price tabular">$0 <span>/ forever</span></div>
               <p>Full Chrome MV3 Extension + Real stdio MCP Server for local engineering and AI coding workflows.</p>
               <ul class="feature-list">
-                <li>Chrome MV3 Extension (unpacked or pre-built ZIP, zero login)</li>
+                <li>Chrome MV3 Extension (unpacked or pre-built v1.0.0 ZIP, zero login)</li>
                 <li>Zero-dependency Node.js stdio MCP Server + 127.0.0.1 Collector</li>
                 <li>3-layer deterministic Zero-Leak secret &amp; PII redaction</li>
                 <li>1-click AI Fix Prompt, HAR 1.2, GitHub Issue &amp; Linear export</li>
@@ -216,15 +406,15 @@ node mcp-server/cli.mjs config</pre>
               </ul>
             </div>
             <div class="cta-stack">
-              <a href="https://github.com/NGrey9/bugsnap-mcp/releases" class="btn btn-primary">Download v1.0.0 on GitHub</a>
-              <a href="https://github.com/NGrey9/bugsnap-mcp" class="btn btn-outline">Browse MIT Source Code</a>
+              <a href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Download v1.0.0 ZIP on GitHub</a>
+              <a href="https://github.com/NGrey9/bugsnap-mcp" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Browse MIT Source Code</a>
             </div>
           </div>
 
           <div class="card price-card">
             <div>
               <h3>Team Cloud &amp; Agency</h3>
-              <div class="price">$19 <span>/ mo flat (planned)</span></div>
+              <div class="price tabular">$19 <span>/ mo flat (planned)</span></div>
               <p>Unlimited team seats for shared HTTPS collector ingest, team MCP access, and 2-way GitHub/Linear sync. Self-serve checkout is not yet live; early-access onboarding is handled via VeriStack Studio.</p>
               <ul class="feature-list">
                 <li>Everything in Free Local MIT</li>
@@ -234,7 +424,7 @@ node mcp-server/cli.mjs config</pre>
               </ul>
             </div>
             <div class="cta-stack">
-              <a href="https://ngrey9.github.io/veristack-studio/#contact" class="btn btn-indigo">Request Early Access (VeriStack Studio)</a>
+              <a href="https://ngrey9.github.io/veristack-studio/#contact" class="btn btn-indigo" target="_blank" rel="noopener noreferrer">Request Early Access (VeriStack Studio)</a>
               <a href="mailto:nguyennhanqng123@gmail.com?subject=BugSnap%20MCP%20Team%20Cloud%20Inquiry" class="btn btn-outline">Email Maintainer</a>
             </div>
           </div>
@@ -242,7 +432,7 @@ node mcp-server/cli.mjs config</pre>
           <div class="card price-card">
             <div>
               <h3>Custom B2B MCP Engineering</h3>
-              <div class="price">$5.5k–$15k <span>fixed scope</span></div>
+              <div class="price tabular">$5.5k–$15k <span>fixed scope</span></div>
               <p>Custom MCP servers, browser QA collectors, enterprise redaction policies, and CI/CD integration built to fixed-price milestones.</p>
               <ul class="feature-list">
                 <li>Bespoke MCP server &amp; Chrome MV3 / Playwright automation</li>
@@ -252,7 +442,7 @@ node mcp-server/cli.mjs config</pre>
               </ul>
             </div>
             <div class="cta-stack">
-              <a href="https://ngrey9.github.io/veristack-studio/#contact" class="btn btn-outline">Scope a B2B Project</a>
+              <a href="https://ngrey9.github.io/veristack-studio/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Explore VeriStack Studio</a>
               <a href="mailto:nguyennhanqng123@gmail.com?subject=BugSnap%20MCP%20Custom%20B2B%20Engineering" class="btn btn-outline">Contact via Email</a>
             </div>
           </div>
@@ -264,7 +454,7 @@ node mcp-server/cli.mjs config</pre>
       <div class="container">
         <div class="note-box">
           <strong>Engineering Transparency &amp; Verification Policy:</strong>
-          BugSnap MCP is maintained by <strong>Nguyen Thanh Nhan</strong> (<code>NGrey9</code> / <a href="https://ngrey9.github.io/veristack-studio/">VeriStack Studio</a>).
+          BugSnap MCP is maintained by <strong>Nguyen Thanh Nhan</strong> (<code>NGrey9</code> / <a href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>).
           Development uses AI-assisted engineering workflows with human architecture ownership, manual security auditing, and deterministic automated tests covering adversarial secret redaction, local collector hardening, real stdio JSON-RPC 2.0 MCP execution, and real Chromium MV3 extension packaging.
           Zero fabricated testimonials, zero synthetic user counts, and zero telemetry.
         </div>
@@ -276,8 +466,9 @@ node mcp-server/cli.mjs config</pre>
     <div class="container footer-inner">
       <div>&copy; 2026 Nguyen Thanh Nhan / VeriStack Studio (NGrey9) &middot; MIT License</div>
       <div class="footer-links">
-        <a href="https://github.com/NGrey9/bugsnap-mcp">GitHub</a>
-        <a href="https://ngrey9.github.io/veristack-studio/">VeriStack Studio</a>
+        <a href="https://github.com/NGrey9/bugsnap-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0</a>
+        <a href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms of Service</a>
         <a href="./refund.html">Refund Policy</a>
@@ -285,5 +476,7 @@ node mcp-server/cli.mjs config</pre>
       </div>
     </div>
   </footer>
+
+  <script src="./app.js" defer></script>
 </body>
 </html>
