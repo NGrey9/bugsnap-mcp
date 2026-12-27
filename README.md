@@ -6,6 +6,8 @@
 [![Node.js >= 22.13](https://img.shields.io/badge/Node.js-%3E%3D22.13%20%280%20Deps%29-38bdf8.svg)](./package.json)
 [![Chrome MV3](https://img.shields.io/badge/Chrome%20MV3-Minimal%20Permissions-6366f1.svg)](./extension/manifest.json)
 [![MCP Protocol](https://img.shields.io/badge/MCP-JSON--RPC%202.0%20stdio-14b8a6.svg)](./mcp-server/mcp-protocol.mjs)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ngrey9-bugsnap-mcp-9b194ac8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ngrey9-bugsnap-mcp-9b194ac8)
+
 
 **[Website & Documentation](https://ngrey9.github.io/bugsnap-mcp/)** · **[Privacy Policy (CWS)](https://ngrey9.github.io/bugsnap-mcp/privacy.html)** · **[GitHub Releases (`v1.0.0`)](https://github.com/NGrey9/bugsnap-mcp/releases)** · **[Security Policy](./SECURITY.md)** · **[VeriStack Studio](https://ngrey9.github.io/veristack-studio/)**
 
