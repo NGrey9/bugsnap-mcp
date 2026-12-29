@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NGrey9/bugsnap-mcp",
+  "title": "BugSnap MCP",
+  "description": "Local Chrome MV3 bug capture & stdio MCP server with 3-layer zero-leak secret/PII redaction.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ngrey9.github.io/bugsnap-mcp/",
+  "repository": {
+    "url": "https://github.com/NGrey9/bugsnap-mcp",
+    "source": "github",
+    "id": "1512190570"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/ngrey9/bugsnap-mcp:v1.0.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BUGSNAP_DATA_DIR",
+          "description": "Optional directory for local BugSnap SQLite WAL database and collector token.",
+          "format": "filepath",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "BUGSNAP_DB_PATH",
+          "description": "Optional explicit file path for the local BugSnap SQLite WAL database.",
+          "format": "filepath",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

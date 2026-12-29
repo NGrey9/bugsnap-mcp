@@ -364,3 +364,50 @@ test('v1.1.0 Live PII-Redacted Bug Bundle & MCP JSON-RPC Inspector: 3 presets, Z
   assert.ok(indexHtml.includes('https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0'), 'docs/index.html missing direct Release v1.0.0 link');
   assert.ok(indexHtml.includes('https://ngrey9.github.io/veristack-studio/'), 'docs/index.html missing VeriStack Studio CTA');
 });
+
+test('Official MCP Registry server.json (2025-12-11), Glama-ready Dockerfile/.dockerignore & SHA-pinned GHCR/OIDC workflows', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const serverJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'server.json'), 'utf8'));
+
+  assert.equal(serverJson.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
+  assert.equal(serverJson.name, 'io.github.NGrey9/bugsnap-mcp');
+  assert.equal(serverJson.version, pkg.version);
+  assert.ok(serverJson.description.length >= 1 && serverJson.description.length <= 100);
+  assert.equal(serverJson.websiteUrl, 'https://ngrey9.github.io/bugsnap-mcp/');
+  assert.deepEqual(serverJson.repository, {
+    url: 'https://github.com/NGrey9/bugsnap-mcp',
+    source: 'github',
+    id: '1512190570'
+  });
+
+  const ociPkg = serverJson.packages[0];
+  assert.equal(ociPkg.registryType, 'oci');
+  assert.equal(ociPkg.identifier, `ghcr.io/ngrey9/bugsnap-mcp:v${pkg.version}`);
+  assert.equal(ociPkg.runtimeHint, 'docker');
+  assert.deepEqual(ociPkg.transport, { type: 'stdio' });
+  assert.equal('registryBaseUrl' in ociPkg, false);
+  assert.equal('version' in ociPkg, false);
+  assert.equal('fileSha256' in ociPkg, false);
+
+  const dockerfile = fs.readFileSync(path.join(ROOT, 'Dockerfile'), 'utf8');
+  assert.match(dockerfile, /^FROM node:24-alpine\b/m);
+  assert.ok(dockerfile.includes('io.modelcontextprotocol.server.name="io.github.NGrey9/bugsnap-mcp"'));
+  assert.match(dockerfile, /^USER bugsnap\b/m);
+  assert.match(dockerfile, /^CMD \["node", "--no-warnings=ExperimentalWarning", "mcp-server\/index\.mjs"\]\s*$/m);
+
+  const dockerignore = fs.readFileSync(path.join(ROOT, '.dockerignore'), 'utf8');
+  for (const item of ['.git', '.github', 'docs', 'dist', 'test', 'pro-pack', '*.zip', '.env']) {
+    assert.ok(dockerignore.split(/\r?\n/).some((line) => line.trim() === item), `.dockerignore missing ${item}`);
+  }
+
+  for (const wfName of ['ghcr.yml', 'mcp-registry-publish.yml']) {
+    const yml = fs.readFileSync(path.join(ROOT, '.github', 'workflows', wfName), 'utf8');
+    assert.equal(yml.includes('\t'), false, `${wfName} must not contain tabs`);
+    assert.match(yml, /\bworkflow_dispatch:/);
+    const uses = [...yml.matchAll(/^\s*uses:\s*([^\s#]+)/gm)].map((m) => m[1]);
+    assert.ok(uses.length >= 3, `${wfName} expected >= 3 pinned actions`);
+    for (const ref of uses) {
+      assert.match(ref, /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+@[0-9a-f]{40}$/, `Unpinned action in ${wfName}: ${ref}`);
+    }
+  }
+});

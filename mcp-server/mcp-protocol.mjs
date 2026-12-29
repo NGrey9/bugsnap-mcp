@@ -33,6 +33,13 @@ export const TOOL_DEFINITIONS = [
     name: 'list_bug_snaps',
     description:
       'List captured and zero-leak redacted browser bug snaps stored in BugSnap MCP. Filter by domain, severity, or search query.',
+    annotations: {
+      title: 'List Redacted BugSnap Bundles',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -49,6 +56,13 @@ export const TOOL_DEFINITIONS = [
     name: 'get_bug_snap',
     description:
       'Retrieve the complete zero-leak redacted BugSnap bundle by ID, including console errors, failed network requests, DOM selector, and redaction audit report.',
+    annotations: {
+      title: 'Get Full Redacted BugSnap Bundle',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -67,6 +81,13 @@ export const TOOL_DEFINITIONS = [
     name: 'get_ai_fix_context',
     description:
       'Generate a structured 1-click Markdown Fix Prompt optimized for AI Coding Agents (Claude Desktop, Cursor, VS Code Copilot, Windsurf, Claude Code, Antigravity) from a captured BugSnap ID.',
+    annotations: {
+      title: 'Generate Zero-Leak AI Fix Prompt',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -86,6 +107,13 @@ export const TOOL_DEFINITIONS = [
     name: 'search_console_errors',
     description:
       'Search across captured console errors, warnings, and unhandled rejections across all stored BugSnap bundles.',
+    annotations: {
+      title: 'Search Captured Console Errors',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -110,6 +138,13 @@ export const TOOL_DEFINITIONS = [
     name: 'export_github_issue',
     description:
       'Export a zero-leak GitHub Issue Markdown document (or a Linear GraphQL issueCreate JSON payload when format="linear") for a BugSnap ID.',
+    annotations: {
+      title: 'Export Zero-Leak GitHub Issue or Linear Payload',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       properties: {
