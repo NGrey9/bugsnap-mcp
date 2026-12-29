@@ -7,7 +7,10 @@
 [![Chrome MV3](https://img.shields.io/badge/Chrome%20MV3-Minimal%20Permissions-6366f1.svg)](./extension/manifest.json)
 [![MCP Protocol](https://img.shields.io/badge/MCP-JSON--RPC%202.0%20stdio-14b8a6.svg)](./mcp-server/mcp-protocol.mjs)
 
-**[Website & Documentation](https://ngrey9.github.io/bugsnap-mcp/)** · **[Privacy Policy (CWS)](https://ngrey9.github.io/bugsnap-mcp/privacy.html)** · **[GitHub Releases (`v1.0.0`)](https://github.com/NGrey9/bugsnap-mcp/releases)** · **[Security Policy](./SECURITY.md)** · **[VeriStack Studio](https://ngrey9.github.io/veristack-studio/)**
+**[Live Zero-Install Bug Bundle & MCP Inspector](https://ngrey9.github.io/bugsnap-mcp/)** · **[Buy Indie Pro (`$29` USD)](https://buy.polar.sh/polar_cl_R7ydcgNGEYVaz7Nscma25HeWdJer3rkWaJkJS46xwpr)** · **[Buy Team Pro (`$99` USD)](https://buy.polar.sh/polar_cl_G49aQu90RoCFnpbTjUOqicAmTomKp1UQoyTC33DkfoQ)** · **[GitHub Releases (`v1.0.0`)](https://github.com/NGrey9/bugsnap-mcp/releases)** · **[Refund Policy](https://ngrey9.github.io/bugsnap-mcp/refund.html)** · **[Privacy Policy (CWS)](https://ngrey9.github.io/bugsnap-mcp/privacy.html)** · **[Security Policy](./SECURITY.md)** · **[VeriStack Studio](https://ngrey9.github.io/veristack-studio/)**
+
+> **Free MIT Core (`$0` Forever) + Optional Pro Pack (Live USD Checkout via Polar.sh Merchant of Record):**
+> Try the zero-upload browser inspector at **[ngrey9.github.io/bugsnap-mcp](https://ngrey9.github.io/bugsnap-mcp/)**, or unlock instant **License Key + `bugsnap-mcp-pro-v1.0.0.zip` (`87,636 B`) & `.sha256`** via **[Indie Pro (`$29` one-time)](https://buy.polar.sh/polar_cl_R7ydcgNGEYVaz7Nscma25HeWdJer3rkWaJkJS46xwpr)** or **[Team Pro (`$99` one-time)](https://buy.polar.sh/polar_cl_G49aQu90RoCFnpbTjUOqicAmTomKp1UQoyTC33DkfoQ)** (backed by our [14-Day Refund Policy](https://ngrey9.github.io/bugsnap-mcp/refund.html)).
 
 ---
 
