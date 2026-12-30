@@ -14,7 +14,9 @@ const HTML_FILES = ['index.html', 'privacy.html', 'terms.html', 'refund.html'];
 const STRICT_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';";
 const POLAR_BUGSNAP_INDIE = 'https://buy.polar.sh/polar_cl_R7ydcgNGEYVaz7Nscma25HeWdJer3rkWaJkJS46xwpr';
 const POLAR_BUGSNAP_TEAM = 'https://buy.polar.sh/polar_cl_G49aQu90RoCFnpbTjUOqicAmTomKp1UQoyTC33DkfoQ';
+const POLAR_ALL_IN_ONE_BUNDLE = 'https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC';
 const ALLOWED_POLAR_CHECKOUT_URLS = new Set([POLAR_BUGSNAP_INDIE, POLAR_BUGSNAP_TEAM]);
+const ALLOWED_REPO_POLAR_URLS = new Set([POLAR_BUGSNAP_INDIE, POLAR_BUGSNAP_TEAM, POLAR_ALL_IN_ONE_BUNDLE]);
 const PRO_ZIP_SHA256 = 'a9984e8b8256f6c390a5a6036307086390d772d6d52e0f56def4d7b113b4844f';
 
 function loadDocsPlayground() {
@@ -232,7 +234,7 @@ test('extension/popup.js has zero innerHTML usage and repository has zero local 
     new RegExp(['exam', 'ple\\.com'].join(''), 'i')
   ];
 
-  const polarUrlRe = /https:\/\/buy\.polar\.sh\/[^\s"')>]+/g;
+  const polarUrlRe = /https:\/\/buy\.polar\.sh\/[^\s"')>`]+/g;
   for (const absPath of collectTextFiles(ROOT)) {
     const rel = path.relative(ROOT, absPath);
     const text = fs.readFileSync(absPath, 'utf8');
@@ -241,7 +243,7 @@ test('extension/popup.js has zero innerHTML usage and repository has zero local 
     }
     for (const match of text.matchAll(polarUrlRe)) {
       assert.ok(
-        ALLOWED_POLAR_CHECKOUT_URLS.has(match[0]),
+        ALLOWED_REPO_POLAR_URLS.has(match[0]),
         `${rel} contains unauthorized Polar.sh checkout URL ${match[0]}`
       );
     }
@@ -409,5 +411,74 @@ test('Official MCP Registry server.json (2025-12-11), Glama-ready Dockerfile/.do
     for (const ref of uses) {
       assert.match(ref, /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+@[0-9a-f]{40}$/, `Unpinned action in ${wfName}: ${ref}`);
     }
+  }
+});
+
+test('1200x630 docs/og-card.png, OG/Twitter meta tags, llms.txt, robots.txt, sitemap.xml & VeriStack 8-server footer bar', () => {
+  const pngBuf = fs.readFileSync(path.join(DOCS_DIR, 'og-card.png'));
+  assert.equal(pngBuf.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'docs/og-card.png missing PNG signature');
+  assert.equal(pngBuf.readUInt32BE(16), 1200, 'docs/og-card.png width must be 1200');
+  assert.equal(pngBuf.readUInt32BE(20), 630, 'docs/og-card.png height must be 630');
+
+  const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  for (const token of [
+    '<meta property="og:title"',
+    '<meta property="og:description"',
+    '<meta property="og:image" content="https://ngrey9.github.io/bugsnap-mcp/og-card.png" />',
+    '<meta property="og:url" content="https://ngrey9.github.io/bugsnap-mcp/" />',
+    '<meta property="og:type" content="website" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
+    '<meta name="twitter:image" content="https://ngrey9.github.io/bugsnap-mcp/og-card.png" />',
+    'VeriStack Studio &mdash; 8 Active Official MCP Registry Servers',
+    'https://ngrey9.github.io/veristack-studio/',
+    'https://ngrey9.github.io/veristack-studio/#mcp-bundle',
+    'https://ngrey9.github.io/burnclamp/',
+    'https://ngrey9.github.io/pinfence/',
+    'https://ngrey9.github.io/hookguard/',
+    'https://ngrey9.github.io/rowfence/'
+  ]) {
+    assert.ok(indexHtml.includes(token), `docs/index.html missing ${token}`);
+  }
+  for (const m of indexHtml.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
+    assert.match(m[0], /\brel="[^"]*noopener[^"]*noreferrer[^"]*"/, `target="_blank" link missing rel="noopener noreferrer": ${m[0]}`);
+  }
+
+  const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  for (const token of [
+    'VeriStack Studio — 8 Active Official MCP Registry Servers',
+    'https://ngrey9.github.io/veristack-studio/',
+    'https://ngrey9.github.io/burnclamp/',
+    'https://ngrey9.github.io/pinfence/',
+    'https://ngrey9.github.io/hookguard/',
+    'https://ngrey9.github.io/rowfence/',
+    POLAR_ALL_IN_ONE_BUNDLE
+  ]) {
+    assert.ok(readmeMd.includes(token), `README.md missing ${token}`);
+  }
+
+  const robots = fs.readFileSync(path.join(DOCS_DIR, 'robots.txt'), 'utf8');
+  assert.match(robots, /Allow:\s*\//);
+  assert.ok(robots.includes('Sitemap: https://ngrey9.github.io/bugsnap-mcp/sitemap.xml'));
+
+  const sitemap = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(locs.length, 5);
+  for (const loc of locs) {
+    assert.ok(loc.startsWith('https://ngrey9.github.io/bugsnap-mcp/'), `Unexpected sitemap loc: ${loc}`);
+    const rel = loc.slice('https://ngrey9.github.io/bugsnap-mcp/'.length) || 'index.html';
+    assert.ok(fs.existsSync(path.join(DOCS_DIR, rel)), `sitemap.xml references missing docs/${rel}`);
+  }
+
+  const llms = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+  for (const token of [
+    'io.github.NGrey9/bugsnap-mcp',
+    'ghcr.io/ngrey9/bugsnap-mcp:v1.0.0',
+    'https://github.com/NGrey9/bugsnap-mcp',
+    'https://ngrey9.github.io/bugsnap-mcp/',
+    POLAR_BUGSNAP_INDIE,
+    POLAR_BUGSNAP_TEAM,
+    POLAR_ALL_IN_ONE_BUNDLE
+  ]) {
+    assert.ok(llms.includes(token), `docs/llms.txt missing ${token}`);
   }
 });

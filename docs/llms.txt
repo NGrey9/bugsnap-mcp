@@ -1,0 +1,53 @@
+# BugSnap MCP v1.2.0 (`v1.0.0` OCI / MV3 Core)
+
+> Local-first, zero-dependency Chrome Extension MV3 (`activeTab`, `storage`, `scripting` only) + 3-layer deterministic Zero-Leak Secret & PII Redaction Engine + hardened `127.0.0.1:4747` SQLite WAL loopback collector + native `stdio` JSON-RPC 2.0 MCP server + Strict-CSP offline bug bundle & MCP inspector.
+
+## Canonical Links & Distribution
+
+- [Offline Strict-CSP Inspector](https://ngrey9.github.io/bugsnap-mcp/): Live PII-redacted bug bundle diff & MCP JSON-RPC 2.0 inspector (`connect-src 'none'`, 0 telemetry, 0 uploads)
+- [MIT Open-Source Repository](https://github.com/NGrey9/bugsnap-mcp): Zero runtime npm dependencies (`Node.js >= 22.13`, Release `v1.0.0`: `https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0`)
+- **Official MCP Registry Namespace:** `io.github.NGrey9/bugsnap-mcp`
+- **Public GHCR OCI Image:** `ghcr.io/ngrey9/bugsnap-mcp:v1.0.0` (non-root Alpine container, default `stdio` MCP transport)
+- **MCP `stdio` Tools (5):** `list_bug_snaps`, `get_bug_snap`, `get_ai_fix_context`, `search_console_errors`, `export_github_issue`
+- **MCP Resources (2):** `bugsnap://snap/<id>`, `bugsnap://snap/<id>/prompt`
+- [Privacy Policy (CWS)](https://ngrey9.github.io/bugsnap-mcp/privacy.html) · [Terms of Service](https://ngrey9.github.io/bugsnap-mcp/terms.html) · [14-Day Refund Policy](https://ngrey9.github.io/bugsnap-mcp/refund.html)
+
+## CLI & Air-Gapped Container Commands
+
+```bash
+# 1. Start the hardened 127.0.0.1:4747 loopback collector (timing-safe Bearer + strict CORS + SQLite WAL)
+node mcp-server/cli.mjs collector
+
+# 2. Print ready-to-paste mcpServers JSON for Claude Desktop / Cursor / VS Code / Windsurf
+node mcp-server/cli.mjs config
+
+# 3. Start native stdio MCP server (or single-process mode with embedded collector)
+node mcp-server/index.mjs --with-collector
+
+# 4. Run air-gapped stdio MCP server via GHCR OCI image
+docker run -i --rm --network none ghcr.io/ngrey9/bugsnap-mcp:v1.0.0
+```
+
+## Empirical Verification & Security Guarantees
+
+- **3-Layer Zero-Leak Pipeline:** Layer 1 scrubs inside Chrome MV3 before storage/clipboard/egress; Layer 2 re-redacts and runs `verifyZeroLeak()` before SQLite WAL persistence; Layer 3 enforces `assertZeroLeakOutput()` before every MCP `stdout` JSON-RPC frame.
+- **Chrome Web Store Minimal Permissions:** `activeTab`, `storage`, `scripting` only (`0` `<all_urls>`, `0` `host_permissions`, `0` `cookies`, `0` telemetry).
+- **Verified MIT CWS Package:** `dist/bugsnap-mcp-v1.0.0.zip` (`38,252 B`, SHA-256 `0ec5f4c8cac80b344e835849b398fed4a3d0d87ef36c82477e757faf16215624`).
+- **Automated Verification:** Full Node.js built-in test suite (`npm test`: redactor adversarial cases, collector auth/CORS/1 MiB cap, real stdio MCP E2E, MV3 sync & repo hygiene) + Playwright Chromium subpath audit (`1440×900` & `390×844`, `0px` overflow, `XSS=None`).
+
+## Commercial Pro Packs (Polar.sh Merchant of Record · USD · 14-Day Refund)
+
+MIT Open Core stays `$0` forever. Optional **BugSnap MCP Pro** packs (instant License Key + reproducible SHA-256 verified `bugsnap-mcp-pro-v1.0.0.zip`, `87,636 B`, SHA-256 `a9984e8b8256f6c390a5a6036307086390d772d6d52e0f56def4d7b113b4844f` via [Polar.sh Customer Portal](https://polar.sh/ngrey9-studio/portal)):
+
+- **BugSnap MCP Pro — Indie (`$29` one-time · `BUGSNAP-`, 3 activations):** `https://buy.polar.sh/polar_cl_R7ydcgNGEYVaz7Nscma25HeWdJer3rkWaJkJS46xwpr`
+- **BugSnap MCP Pro — Team (`$99` one-time · `BUGSNAP-TEAM-`, 15 activations):** `https://buy.polar.sh/polar_cl_G49aQu90RoCFnpbTjUOqicAmTomKp1UQoyTC33DkfoQ`
+- **VeriStack MCP Security + FinOps All-in-One Bundle (`$49` one-time · Save `$48`):** `https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC` (BurnClamp Team `$39` + PinFence SecOps `$39` + DataExit Starter `$19`, 6 instant Polar.sh benefits)
+
+## VeriStack Studio — 8 Active Official MCP Registry Servers
+
+- [VeriStack Studio Catalog](https://ngrey9.github.io/veristack-studio/): Full catalog of 8 Official MCP Registry servers, 14 local-first commercial kits & `.well-known/ai-catalog.json`
+- [BurnClamp ($9–$39)](https://ngrey9.github.io/burnclamp/) (`io.github.NGrey9/burnclamp`): Local AI Agent & MCP FinOps Circuit-Breaker & Bloat X-Ray
+- [PinFence ($9–$39)](https://ngrey9.github.io/pinfence/) (`io.github.NGrey9/pinfence`): MCP Tool-Poisoning Scanner, `O(n)` Tag-Block Unicode Decoder & SHA-256 `mcp.lock.json`
+- [HookGuard ($9–$39)](https://ngrey9.github.io/hookguard/) (`io.github.NGrey9/hookguard`): 7-Scheme RFC 4231 HMAC Webhook Verifier & Loopback Chaos Runner
+- [RowFence ($9–$39)](https://ngrey9.github.io/rowfence/) (`io.github.NGrey9/rowfence`): 12-Rule PostgreSQL & Supabase RLS Auditor, 4×4 Tenant Matrix & pgTAP Generator
+- [DataExit Kit](https://ngrey9.github.io/dataexit-eu-act/) (`io.github.NGrey9/dataexit-eu-act`) · [CertCliff 2027](https://ngrey9.github.io/certcliff-2027/) (`io.github.NGrey9/certcliff-2027`) · [AnchorPulse](https://ngrey9.github.io/anchorpulse/) (`io.github.NGrey9/anchorpulse`)

@@ -6,6 +6,18 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';" />
   <title>BugSnap MCP v1.2.0 — Live PII-Redacted Bug Bundle &amp; MCP JSON-RPC Inspector</title>
   <meta name="description" content="Zero-install client-side PII-Redacted Bug Bundle &amp; MCP JSON-RPC 2.0 Inspector (v1.2.0), MIT Chrome Extension MV3 + Node.js stdio MCP Server, and BugSnap MCP Pro Pack ($29 Indie / $99 Team via Polar.sh)." />
+  <meta property="og:title" content="BugSnap MCP — Zero-Leak Chrome MV3 Extension &amp; Local stdio MCP Server" />
+  <meta property="og:description" content="0 deps · 3-layer deterministic secret &amp; PII redaction (0 leaks verified), hardened 127.0.0.1 SQLite WAL collector, 5 MCP tools + 2 resources &amp; Strict-CSP offline bug bundle inspector. MIT Open Core." />
+  <meta property="og:image" content="https://ngrey9.github.io/bugsnap-mcp/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BugSnap MCP — 3-Layer Zero-Leak Chrome MV3 + Local stdio MCP Server, 0 Deps" />
+  <meta property="og:url" content="https://ngrey9.github.io/bugsnap-mcp/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BugSnap MCP — Zero-Leak Chrome MV3 + stdio MCP Server" />
+  <meta name="twitter:description" content="0 deps · 3-layer PII &amp; secret scrubbing · 5 MCP tools + 2 resources · 127.0.0.1 SQLite WAL · MIT Open Core." />
+  <meta name="twitter:image" content="https://ngrey9.github.io/bugsnap-mcp/og-card.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -482,16 +494,60 @@ node mcp-server/cli.mjs config</pre>
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <div>&copy; 2026 Nguyen Thanh Nhan / VeriStack Studio (NGrey9) &middot; MIT License</div>
-      <div class="footer-links">
-        <a href="https://github.com/NGrey9/bugsnap-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0</a>
-        <a href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./terms.html">Terms of Service</a>
-        <a href="./refund.html">Refund Policy</a>
-        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+    <div class="container">
+      <nav class="suite-strip" aria-label="VeriStack Studio — 8 Active Official MCP Registry Servers">
+        <div class="suite-head">
+          <div>
+            <span class="suite-title">VeriStack Studio &mdash; 8 Active Official MCP Registry Servers</span>
+            <span class="suite-sub">0 Deps &middot; Strict CSP Offline &middot; MIT Open Core &middot; io.github.NGrey9/*</span>
+          </div>
+          <div class="suite-head-actions">
+            <a class="suite-pill-link" href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio &nearr;</a>
+            <a class="suite-pill-link suite-pill-bundle" href="https://ngrey9.github.io/veristack-studio/#mcp-bundle" target="_blank" rel="noopener noreferrer">$49 All-in-One Bundle &nearr;</a>
+          </div>
+        </div>
+        <div class="suite-grid">
+          <a class="suite-card" href="https://ngrey9.github.io/burnclamp/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">BurnClamp ($9&ndash;$39) &nearr;</span>
+              <span class="suite-card-tag">MCP FinOps</span>
+            </div>
+            <span class="suite-card-desc">AI Agent &amp; MCP FinOps &middot; BigInt micro-USD &middot; Bloat X-Ray</span>
+          </a>
+          <a class="suite-card" href="https://ngrey9.github.io/pinfence/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">PinFence ($9&ndash;$39) &nearr;</span>
+              <span class="suite-card-tag">MCP AppSec</span>
+            </div>
+            <span class="suite-card-desc">O(n) Tag-Block Unicode Decoder &amp; SHA-256 mcp.lock.json</span>
+          </a>
+          <a class="suite-card" href="https://ngrey9.github.io/hookguard/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">HookGuard ($9&ndash;$39) &nearr;</span>
+              <span class="suite-card-tag">Webhooks</span>
+            </div>
+            <span class="suite-card-desc">7 HMAC-SHA256 Schemes &middot; 20-&gt;100 Loopback Chaos Score</span>
+          </a>
+          <a class="suite-card" href="https://ngrey9.github.io/rowfence/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">RowFence ($9&ndash;$39) &nearr;</span>
+              <span class="suite-card-tag">Postgres RLS</span>
+            </div>
+            <span class="suite-card-desc">12 RLS Rules &middot; 4&times;4 Tenant Matrix &middot; Auto-Fix &amp; pgTAP</span>
+          </a>
+        </div>
+      </nav>
+      <div class="footer-inner">
+        <div>&copy; 2026 Nguyen Thanh Nhan / VeriStack Studio (NGrey9) &middot; MIT License</div>
+        <div class="footer-links">
+          <a href="https://github.com/NGrey9/bugsnap-mcp" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/NGrey9/bugsnap-mcp/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0</a>
+          <a href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./refund.html">Refund Policy</a>
+          <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+        </div>
       </div>
     </div>
   </footer>
